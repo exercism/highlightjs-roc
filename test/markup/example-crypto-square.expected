@@ -1,0 +1,61 @@
+<span class="hljs-comment">##</span>
+<span class="hljs-comment">## Example solution</span>
+<span class="hljs-comment">##</span>
+
+<span class="hljs-type">CryptoSquare</span> <span class="hljs-operator">::</span> {}.{
+	ciphertext : <span class="hljs-type">Str</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">Str</span>
+	ciphertext = |text| {
+		chars = {
+			(
+				text
+					.to_utf8()
+					.join_map(
+						|char| {
+							<span class="hljs-keyword">if</span> (char <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-keyword">and</span> char <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;z&#x27;</span>) <span class="hljs-keyword">or</span> (char <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;0&#x27;</span> <span class="hljs-keyword">and</span> char <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;9&#x27;</span>) {
+								[char]
+							} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> char <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">and</span> char <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;Z&#x27;</span> {
+								[char <span class="hljs-operator">-</span> <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-operator">+</span> <span class="hljs-string">&#x27;a&#x27;</span>]
+							} <span class="hljs-keyword">else</span> {
+								[]
+							}
+						},
+					)
+			).map(
+				|c| [c] <span class="hljs-operator">|&gt;</span> <span class="hljs-type">Str</span>.from_utf8 <span class="hljs-operator">??</span> {
+					<span class="hljs-keyword">crash</span> <span class="hljs-string">&quot;Unreachable&quot;</span>
+				},
+			)
+		}
+		length = chars.len()
+		width = length <span class="hljs-operator">|&gt;</span> sqrt_ceiling <span class="hljs-comment"># to_f64().sqrt().ceiling().to_u64()</span>
+		rows = chars.chunks_of(width)
+
+		<span class="hljs-keyword">if</span> width <span class="hljs-operator">==</span> <span class="hljs-number">0</span> {
+			<span class="hljs-string">&quot;&quot;</span>
+		} <span class="hljs-keyword">else</span> {
+			(<span class="hljs-number">0</span><span class="hljs-operator">..&lt;</span>width)
+				.iter()
+				.map(
+					|column| {
+						rows.map(
+							|row| {
+								row.get(column) <span class="hljs-operator">??</span> <span class="hljs-string">&quot; &quot;</span>
+							},
+						)
+							<span class="hljs-operator">|&gt;</span> <span class="hljs-type">Str</span>.join_with(<span class="hljs-string">&quot;&quot;</span>)
+					},
+				)
+				<span class="hljs-operator">|&gt;</span> <span class="hljs-type">List</span>.from_iter
+				<span class="hljs-operator">|&gt;</span> <span class="hljs-type">Str</span>.join_with(<span class="hljs-string">&quot; &quot;</span>)
+		}
+	}
+}
+
+sqrt_ceiling = |n| {
+	<span class="hljs-keyword">var</span> <span class="hljs-variable">$i</span> = <span class="hljs-number">0</span>
+	<span class="hljs-keyword">while</span> <span class="hljs-variable">$i</span> <span class="hljs-operator">*</span> <span class="hljs-variable">$i</span> <span class="hljs-operator">&lt;</span> n {
+		<span class="hljs-variable">$i</span> = <span class="hljs-variable">$i</span> <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
+	}
+	<span class="hljs-variable">$i</span>
+}
+

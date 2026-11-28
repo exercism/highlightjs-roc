@@ -1,0 +1,5 @@
+verse =
+	\\${count} green bottles hanging on the wall,
+	\\There'll be ${count - 1} left.
+	\\Quote "marks" are fine here.
+	|> Ok

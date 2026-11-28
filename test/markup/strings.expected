@@ -1,0 +1,6 @@
+greeting = <span class="hljs-string">&quot;Hello, World!&quot;</span>
+escaped = <span class="hljs-string">&quot;Tab<span class="hljs-char escape_">\t</span>quote<span class="hljs-char escape_">\&quot;</span> dollar<span class="hljs-char escape_">\$</span> and <span class="hljs-char escape_">\u(1F600)</span>&quot;</span>
+interpolated = <span class="hljs-string">&quot;Hi, <span class="hljs-subst">${name}</span>!&quot;</span>
+nested = <span class="hljs-string">&quot;<span class="hljs-subst">${<span class="hljs-keyword">if</span> (num <span class="hljs-operator">&lt;</span> <span class="hljs-number">10</span>) <span class="hljs-string">&quot;0&quot;</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;&quot;</span>}</span><span class="hljs-subst">${num.to_str()}</span>&quot;</span>
+block = <span class="hljs-string">&quot;<span class="hljs-subst">${ { a: <span class="hljs-number">1</span> }.a }</span>&quot;</span>
+

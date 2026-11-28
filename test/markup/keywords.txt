@@ -1,0 +1,22 @@
+import parser.Parser exposing [Parser]
+
+count = |list| {
+	var $total = 0
+	for item in list {
+		if item > 0 and item < 10 or item == 100 {
+			$total = $total + 1
+		} else {
+			return $total
+		}
+	}
+	while $total > 5 {
+		$total = $total - 1
+	}
+	match $total {
+		0 => crash "empty"
+		n if n > 1 => dbg n
+		_ => n
+	}
+}
+
+expect count([1, 2]) == 2

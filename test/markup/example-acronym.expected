@@ -1,0 +1,49 @@
+<span class="hljs-comment">##</span>
+<span class="hljs-comment">## Example solution</span>
+<span class="hljs-comment">##</span>
+
+<span class="hljs-type">Acronym</span> <span class="hljs-operator">::</span> {}.{
+	abbreviate : <span class="hljs-type">Str</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">Str</span>
+	abbreviate = |text| {
+		bytes = text.to_utf8()
+
+		{ acronym, ready_for_letter: _ } = bytes.fold(
+			{ acronym: [], ready_for_letter: <span class="hljs-type">Bool</span>.<span class="hljs-type">True</span> },
+			|state, byte| {
+				<span class="hljs-keyword">if</span> state.ready_for_letter <span class="hljs-keyword">and</span> is_letter(byte) {
+					{ acronym: state.acronym.append(byte), ready_for_letter: <span class="hljs-type">Bool</span>.<span class="hljs-type">False</span> }
+				} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> byte <span class="hljs-operator">==</span> <span class="hljs-string">&#x27; &#x27;</span> <span class="hljs-keyword">or</span> byte <span class="hljs-operator">==</span> <span class="hljs-string">&#x27;-&#x27;</span> {
+					{ acronym: state.acronym, ready_for_letter: <span class="hljs-type">Bool</span>.<span class="hljs-type">True</span> }
+				} <span class="hljs-keyword">else</span> {
+					state
+				}
+			},
+		)
+
+		capitalized = acronym.map(capitalize)
+
+		<span class="hljs-keyword">match</span> capitalized <span class="hljs-operator">|&gt;</span> <span class="hljs-type">Str</span>.from_utf8 {
+			<span class="hljs-type">Err</span>(_) <span class="hljs-operator">=&gt;</span> {
+				<span class="hljs-keyword">crash</span> <span class="hljs-string">&quot;There was an error converting the bytes to a Str! This should never happen.&quot;</span>
+			}
+			<span class="hljs-type">Ok</span>(str) <span class="hljs-operator">=&gt;</span> str
+		}
+	}
+}
+
+is_letter : <span class="hljs-type">U8</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">Bool</span>
+is_letter = |byte| {
+	(<span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-operator">&lt;=</span> byte <span class="hljs-keyword">and</span> byte <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;z&#x27;</span>)
+		<span class="hljs-keyword">or</span>
+		(<span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-operator">&lt;=</span> byte <span class="hljs-keyword">and</span> byte <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;Z&#x27;</span>)
+}
+
+capitalize : <span class="hljs-type">U8</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">U8</span>
+capitalize = |byte| {
+	<span class="hljs-keyword">if</span> <span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-operator">&lt;=</span> byte <span class="hljs-keyword">and</span> byte <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;z&#x27;</span> {
+		byte <span class="hljs-operator">-</span> <span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-operator">+</span> <span class="hljs-string">&#x27;A&#x27;</span>
+	} <span class="hljs-keyword">else</span> {
+		byte
+	}
+}
+

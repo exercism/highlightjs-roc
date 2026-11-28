@@ -1,0 +1,5 @@
+is_letter = |byte| byte <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;a&#x27;</span>
+ready_for_letter = <span class="hljs-type">Bool</span>.<span class="hljs-type">True</span>
+for_each! = |items, action!| items.for_each!(action!)
+format_name = |first_name, last_name| <span class="hljs-string">&quot;<span class="hljs-subst">${first_name}</span> <span class="hljs-subst">${last_name}</span>&quot;</span>
+

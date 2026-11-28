@@ -1,0 +1,6 @@
+verse =
+	<span class="hljs-string">\\<span class="hljs-subst">${count}</span> green bottles hanging on the wall,</span>
+	<span class="hljs-string">\\There&#x27;ll be <span class="hljs-subst">${count <span class="hljs-operator">-</span> <span class="hljs-number">1</span>}</span> left.</span>
+	<span class="hljs-string">\\Quote &quot;marks&quot; are fine here.</span>
+	<span class="hljs-operator">|&gt;</span> <span class="hljs-type">Ok</span>
+

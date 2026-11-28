@@ -1,0 +1,5 @@
+greeting = "Hello, World!"
+escaped = "Tab\tquote\" dollar\$ and \u(1F600)"
+interpolated = "Hi, ${name}!"
+nested = "${if (num < 10) "0" else ""}${num.to_str()}"
+block = "${ { a: 1 }.a }"

@@ -1,0 +1,10 @@
+<span class="hljs-type">Resistor</span> <span class="hljs-operator">:=</span> {
+	tolerance <span class="hljs-operator">?</span>: <span class="hljs-type">Dec</span>,
+}
+
+<span class="hljs-type">Acronym</span> <span class="hljs-operator">::</span> {}.{
+	abbreviate : <span class="hljs-type">Str</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">Try</span>(<span class="hljs-type">Str</span>, [<span class="hljs-type">InvalidInput</span>])
+}
+
+<span class="hljs-type">Tree</span> <span class="hljs-operator">:=</span> [<span class="hljs-type">Leaf</span>, <span class="hljs-type">Node</span>({ value : <span class="hljs-type">I64</span>, left : <span class="hljs-type">Tree</span>, right : <span class="hljs-type">Tree</span> })]
+

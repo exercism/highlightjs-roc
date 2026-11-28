@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roc playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-roc">
+import parser.Parser exposing [Parser]
+
+count = |list| {
+	var $total = 0
+	for item in list {
+		if item &gt; 0 and item &lt; 10 or item == 100 {
+			$total = $total + 1
+		} else {
+			return $total
+		}
+	}
+	while $total &gt; 5 {
+		$total = $total - 1
+	}
+	match $total {
+		0 =&gt; crash "empty"
+		n if n &gt; 1 =&gt; dbg n
+		_ =&gt; n
+	}
+}
+
+expect count([1, 2]) == 2
+greeting = "Hello, World!"
+escaped = "Tab\tquote\" dollar\$ and \u(1F600)"
+interpolated = "Hi, ${name}!"
+nested = "${if (num &lt; 10) "0" else ""}${num.to_str()}"
+block = "${ { a: 1 }.a }"
+verse =
+	\\${count} green bottles hanging on the wall,
+	\\There'll be ${count - 1} left.
+	\\Quote "marks" are fine here.
+	|&gt; Ok
+numbers = [0, 42, 1_000_000, 3.14, 0.25, 1e9, 1e-6, 0xff, 0b1010, 0o17, 42u8]
+typed = 30.U8
+range = 0..&lt;10
+inclusive = 1..=10
+Resistor := {
+	tolerance ?: Dec,
+}
+
+Acronym :: {}.{
+	abbreviate : Str -&gt; Try(Str, [InvalidInput])
+}
+
+Tree := [Leaf, Node({ value : I64, left : Tree, right : Tree })]
+</code></pre>
+    <script type="module">
+      import setupRoc from "./src/roc.ts";
+      hljs.registerLanguage("roc", setupRoc);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

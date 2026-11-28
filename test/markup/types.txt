@@ -1,0 +1,9 @@
+Resistor := {
+	tolerance ?: Dec,
+}
+
+Acronym :: {}.{
+	abbreviate : Str -> Try(Str, [InvalidInput])
+}
+
+Tree := [Leaf, Node({ value : I64, left : Tree, right : Tree })]

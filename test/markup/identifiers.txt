@@ -1,0 +1,4 @@
+is_letter = |byte| byte >= 'a'
+ready_for_letter = Bool.True
+for_each! = |items, action!| items.for_each!(action!)
+format_name = |first_name, last_name| "${first_name} ${last_name}"

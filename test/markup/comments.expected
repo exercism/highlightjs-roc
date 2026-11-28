@@ -1,0 +1,4 @@
+<span class="hljs-comment">## Doc comment for the function</span>
+<span class="hljs-comment"># A normal comment with &quot;quotes&quot; and &#x27;apostrophes&#x27;</span>
+add = |a, b| a <span class="hljs-operator">+</span> b <span class="hljs-comment"># trailing comment</span>
+

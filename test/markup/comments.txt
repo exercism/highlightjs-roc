@@ -1,0 +1,3 @@
+## Doc comment for the function
+# A normal comment with "quotes" and 'apostrophes'
+add = |a, b| a + b # trailing comment
